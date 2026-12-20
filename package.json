@@ -1,0 +1,16 @@
+{
+  "name": "shihab-ai-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SHIHAB AI Trading Signals - Android app",
+  "scripts": {
+    "add:android": "cap add android",
+    "sync": "cap sync android",
+    "open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}

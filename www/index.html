@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#030817">
+<title>SHIHAB AI — Trading Signals</title>
+<style>
+:root{--bg:#030817;--panel:#07152d;--line:#123b79;--blue:#087cff;--green:#16ed45;--red:#ff263d;--purple:#9b20ff;--muted:#9eb4d4;--gold:#ffe500}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12366c 0,#050d20 45%,#01040d 100%);color:#f4f8ff;font-family:Arial,"Noto Sans Bengali",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0;color:white;font-weight:800;border-radius:10px;padding:11px 15px;background:linear-gradient(135deg,#087cff,#1645d9);box-shadow:0 0 15px #087cff55}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.5;cursor:default}.green{background:linear-gradient(135deg,#00e943,#008c36);box-shadow:0 0 16px #00e94355}.outline{background:#08152d;border:1px solid #2362ac;box-shadow:none}
+header{padding-top:max(14px,env(safe-area-inset-top))!important;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 20px;border:1px solid #087cff88;border-radius:0 0 18px 18px;background:#030a19dd;box-shadow:0 5px 25px #00aaff22;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{font-size:38px;filter:drop-shadow(0 0 8px #ffc400)}.brand h1{margin:0;font-size:clamp(22px,4vw,38px);font-style:italic;letter-spacing:1px}.brand h1 span{color:#13ee49}.brand small{color:var(--gold);font-weight:900;letter-spacing:1px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{padding:10px 14px}.wrap{max-width:1500px;margin:auto;padding:18px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#06142b;border:1px solid #1763b9;border-radius:14px;padding:12px 17px;margin-bottom:15px;color:#dceaff}
+.card{background:linear-gradient(145deg,#081a36ed,#030b1d);border:1px solid #1555a5;border-radius:15px;box-shadow:0 0 18px #006dff18;padding:15px;min-width:0}.card h3{margin:0 0 13px;font-size:17px}.muted{color:var(--muted)}.status{color:#19f45a;font-size:13px}.status.off{color:#8b98b5}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:#c7d9f5}.field input{width:100%;padding:11px;border-radius:9px;border:1px solid #28558b;background:#061126;color:white;outline:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{text-align:center;padding:13px;border-radius:12px;background:#07152b;border:1px solid #087cff}.stat b{display:block;font-size:27px;margin-top:5px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:420px;font-size:13px}th,td{padding:10px 9px;border:1px solid #17375e;text-align:center}th{background:#071a36;color:#cfe4ff}td{background:#030c1d}.uptext{color:#19f45a;font-weight:bold}.downtext{color:#ff4054;font-weight:bold}.tag{padding:4px 8px;border-radius:6px;background:#075d29;color:#aaffbd}.tag.loss{background:#6b1020;color:#ffd1d7}.tag.pend{background:#4a3d0a;color:#ffe680}
+.hidden{display:none!important}.login{max-width:430px;margin:55px auto;padding:25px}.login h2{text-align:center}.notice{font-size:12px;line-height:1.6;color:#a9bddb;background:#07162b;padding:10px;border-radius:9px;margin-top:12px}.footer{text-align:center;color:#9bb1d1;padding:25px 8px;font-style:italic}
+.err{color:#ff7a8a;min-height:20px;margin:8px 0 0;font-size:14px}.warn{background:#2a1d05;border:1px solid #a8741a;color:#ffe1a6;border-radius:12px;padding:14px;margin:12px 0;line-height:1.5}
+@keyframes fl{0%{box-shadow:0 0 0 0 #fff}30%{box-shadow:0 0 40px 10px #ffffffaa}100%{}}.hl{animation:fl 1.2s ease-out 1}
+@media(prefers-reduced-motion:reduce){.hl{animation:none}}
+@media(max-width:900px){header{position:static}.wrap{padding:10px}}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column;padding:12px}.nav{width:100%}.nav button{flex:1;padding:9px 5px;font-size:12px}.brand h1{font-size:25px}.logo{font-size:30px}.topline{font-size:12px}.stats{gap:6px}.stat{padding:9px 4px;font-size:12px}.stat b{font-size:21px}.card{padding:12px}}
+
+.purple{background:linear-gradient(135deg,#a020ff,#5100c8);box-shadow:0 0 16px #a020ff55}
+.win{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#06142b;border:1px solid #1763b9;border-radius:14px;padding:11px 16px;margin-bottom:14px;font-size:14px}
+.win b{color:var(--gold)}.win .st{font-weight:800}.win .st.on{color:#19f45a}.win .st.off{color:#ff8b98}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}.opts button{padding:16px 8px;font-size:15px;position:relative}
+.bdg{position:absolute;top:-7px;right:-5px;background:#ff263d;color:#fff;border-radius:999px;min-width:22px;height:22px;font-size:12px;line-height:22px;padding:0 6px;box-shadow:0 0 8px #ff263d}
+.chat{display:flex;flex-direction:column;gap:10px}
+#msgs{height:320px;overflow:auto;background:#050f20;border:1px solid #17375e;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:80%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.m small{display:block;font-size:11px;opacity:.7;margin-top:3px}
+.m.u{align-self:flex-end;background:#0b3a8f;border-bottom-right-radius:3px}
+.m.a{align-self:flex-start;background:#3a1470;border-bottom-left-radius:3px}.m.a b{color:#ffe500;font-size:12px;display:block}
+.sendrow{display:flex;gap:8px}.sendrow input{flex:1;min-width:0;padding:11px;border-radius:9px;border:1px solid #28558b;background:#061126;color:#fff;outline:none}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">🦁</div><div><h1>SHIHAB <span>AI</span></h1><small>TRADING SIGNALS DASHBOARD</small></div></div><div class="nav"><button class="green">USER PANEL</button></div></header>
+<div class="wrap">
+<div class="topline"><span>◷ Bangladesh Time (UTC+6)</span><b id="clock">--:--:--</b><span id="connection" class="status off">● Connecting</span></div>
+<div id="cfg"></div>
+
+<section id="userLogin" class="card login hidden"><h2>👤 User Login</h2>
+<div class="field"><label for="uName">Username</label><input id="uName" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+<div class="field"><label for="uPass">Access Password</label><input id="uPass" type="password" autocomplete="current-password" autocapitalize="characters" placeholder="Admin থেকে পাওয়া পাসওয়ার্ড"></div>
+<button class="green" style="width:100%" id="uGo">LOGIN TO USER PANEL</button><p class="err" id="uErr" role="alert"></p><div class="notice" style="text-align:center;font-size:14px">🔑 Password পেতে Telegram-এ মেসেজ করুন (এক পাসওয়ার্ড = এক ডিভাইস):<br><a href="https://t.me/bnlsh7" target="_blank" rel="noopener" style="color:#7ab0ff;font-weight:bold;font-size:17px">@bnlsh7</a></div></section>
+
+<section id="userPanel" class="hidden">
+<div class="topline"><b>🟢 USER PANEL — LIVE SIGNALS</b><span class="status">● Logged in</span><button class="outline" id="logout">Logout</button></div>
+<div class="win"><span>🕕 সিগন্যাল সময় (বাংলাদেশ): <b id="winTxt">6:00 PM – 10:00 PM</b></span><span class="st off" id="winSt">● এখন বন্ধ</span></div>
+<div class="card" id="liveCard" style="border-color:#00e943;box-shadow:0 0 20px #00e94322"><div style="text-align:center;color:#20ff55;font-weight:bold">◉ LIVE SIGNAL</div><h1 id="userPair" style="text-align:center;font-size:clamp(28px,6vw,48px);margin:10px 0">WAITING...</h1><div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:#d9e9ff"><span>Time: <b id="userTime">--:--:--</b></span><span>Expiry: <b id="userExpiry">M1</b></span></div><div id="userDirection" style="text-align:center;font-size:clamp(38px,8vw,65px);font-weight:900;margin:18px 0">WAIT</div><div style="text-align:center"><span class="tag" id="userStatus">WAITING FOR SIGNAL</span></div></div>
+<div class="opts"><button class="green" id="reqBtn">🙋 সিগন্যাল চাই</button><button class="purple" id="msgBtn">💬 মেসেজ করুন<span class="bdg hidden" id="msgBdg">0</span></button></div>
+<p id="reqNote" style="text-align:center;min-height:18px;margin:0 0 12px;font-size:13px"></p>
+<div class="card hidden" id="chatCard" style="border-color:#9b20ff;margin-bottom:14px"><h3>💬 Admin-এর সাথে মেসেজ</h3>
+<div id="nameBox"><p class="muted" style="font-size:13px;line-height:1.6;margin:0 0 8px">প্রথমে আপনার নাম দিন। <b style="color:#ffe500">নাম একবারই দেওয়া যাবে, পরে আর বদলানো যাবে না।</b></p><div class="sendrow"><input id="nameIn" maxlength="24" placeholder="আপনার নাম" autocomplete="off"><button class="green" id="nameGo">SAVE</button></div><p class="err" id="nameErr"></p></div>
+<div class="chat hidden" id="chatBox"><div class="muted" style="font-size:12px">আপনি: <b id="myName" style="color:#7ab0ff"></b></div><div id="msgs"></div><div class="sendrow"><input id="msgIn" maxlength="500" placeholder="মেসেজ লিখুন..." autocomplete="off"><button class="green" id="msgGo">SEND</button></div><p class="err" id="msgErr"></p></div></div>
+<div class="stats"><div class="stat">Total Signals<b id="total">0</b></div><div class="stat">Wins<b class="uptext" id="wins">0</b></div><div class="stat">Losses<b class="downtext" id="losses">0</b></div></div>
+<div class="card" style="margin-top:14px;border-color:#9b20ff"><h3>🕘 Signal History (Last 10)</h3><div class="tablewrap"><table><thead><tr><th>#</th><th>Pair</th><th>Time</th><th>Signal</th><th>Result</th></tr></thead><tbody id="userHistory"></tbody></table></div></div>
+<p class="muted" style="text-align:center;font-size:12px;margin:14px 0 0">সিগন্যাল পাঠায় অ্যাডমিন। ফলাফল মেয়াদ শেষে বাজারের আসল ক্লোজ দাম দিয়ে ঠিক হয়। কোনো সিগন্যালই লাভের নিশ্চয়তা নয়।</p>
+</section>
+<div class="footer">🛡 SHIHAB AI &nbsp; | &nbsp; Trade Smart, Trade Carefully</div>
+</div>
+
+<script src="js/firebase-app-compat.js"></script>
+<script src="js/firebase-auth-compat.js"></script>
+<script src="js/firebase-database-compat.js"></script>
+<script>
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyB_NXmfCuUpIyb3XSyQ1AY5SRBSOS-DjVs",
+  authDomain:"shihab-ai.firebaseapp.com",
+  databaseURL:"https://shihab-ai-default-rtdb.firebaseio.com",
+  projectId:"shihab-ai",
+  appId:"1:202853559435:web:1475ce1652254a0589388e"
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bd=t=>new Date(t).toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka'});
+let offset=0;const now=()=>Date.now()+offset;
+function clock(){const f=()=>{const d=new Date();$('clock').textContent=d.toLocaleDateString('en-GB',{timeZone:'Asia/Dhaka'})+'  '+d.toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka'})};f();setInterval(f,1000)}
+clock();
+const FB_MISSING='<div class="warn"><b>Firebase সেটআপ বাকি আছে।</b><br>ফাইলের শুরুতে <code>FIREBASE_CONFIG</code>-এ আপনার Firebase কনফিগ বসান। ইন্টারনেট না থাকলেও এই বার্তা আসতে পারে।</div>';
+let netOk=false;
+const lpOn=()=>{try{if(localStorage.getItem('sh_lp')==='1')return true}catch{}return /(^|[#&])lp($|&)/.test(location.hash)};
+function fbInit(onConn){const c=FIREBASE_CONFIG;
+ if(typeof firebase==='undefined'||Object.values(c).some(v=>!v||/PASTE/.test(v)))return null;
+ if(lpOn()){try{firebase.database.INTERNAL.forceLongPolling()}catch{}}
+ firebase.initializeApp(c);const db=firebase.database();
+ db.ref('.info/serverTimeOffset').on('value',s=>{offset=s.val()||0});
+ db.ref('.info/connected').on('value',s=>{netOk=!!s.val();onConn(netOk)});return db}
+const db=fbInit(c=>{const e=$('connection');e.textContent=c?'● Online':'● Offline';e.className='status'+(c?'':' off')});
+if(db){setTimeout(()=>{if(netOk||lpOn())return;try{localStorage.setItem('sh_lp','1')}catch{location.hash='lp'}location.reload()},9000);$('connection').onclick=()=>{if(!netOk){try{db.goOffline();db.goOnline()}catch{}}}}
+
+let sigs=[],live=false,sigRef=null,sigFn=null,seen=null,winRef=null,winFn=null,chatRef=null,chatFn=null,reqLastRef=null,reqLastFn=null,cfgRef=null,cfgFn=null,curPw='',chat={name:'',msgs:[]};
+const TG='@bnlsh7';
+function errTg(msg,tail){const e=$('uErr');e.textContent=msg+' '+(tail||'সঠিক পাসওয়ার্ড পেতে টেলিগ্রামে মেসেজ করুন:')+' ';const a=document.createElement('a');a.href='https://t.me/bnlsh7';a.target='_blank';a.rel='noopener';a.textContent=TG;a.style.color='#7ab0ff';e.appendChild(a)}
+function wrongPw(msg){errTg(msg)}
+function stopListen(){if(sigRef&&sigFn)sigRef.off('value',sigFn);sigRef=sigFn=null;if(winRef&&winFn)winRef.off('value',winFn);winRef=winFn=null;if(chatRef&&chatFn)chatRef.off('value',chatFn);chatRef=chatFn=null;if(reqLastRef&&reqLastFn)reqLastRef.off('value',reqLastFn);reqLastRef=reqLastFn=null;if(cfgRef&&cfgFn)cfgRef.off('value',cfgFn);cfgRef=cfgFn=null;reqCool=0;reqReady=false;curPw='';chat={name:'',msgs:[]};live=false;seen=null}
+function showLogin(msg){stopListen();stopHB();chatOpen=false;$('chatCard').classList.add('hidden');$('userLogin').classList.remove('hidden');$('userPanel').classList.add('hidden');$('uErr').textContent=msg||''}
+function showApp(){$('userLogin').classList.add('hidden');$('userPanel').classList.remove('hidden');$('uErr').textContent='';if(!live){live=true;listen()}startHB()}
+
+let hb=null;
+function startHB(){stopHB();const beat=async()=>{let p='';try{p=localStorage.getItem('sh_pw')||''}catch{}if(!p||document.hidden)return;try{await db.ref('dev/'+p).update({last:now()})}catch{}};beat();hb=setInterval(beat,60000)}
+function stopHB(){if(hb)clearInterval(hb);hb=null}
+function h53(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(16).padStart(14,'0')}
+function getDid(){let d='';try{d=localStorage.getItem('sh_did')||''}catch{}
+ if(!/^[a-f0-9]{24}$/.test(d)){d='';const m=document.cookie.match(/(?:^|; )sh_did=([a-f0-9]{24})/);if(m)d=m[1]}
+ if(!d){const b=new Uint8Array(12);crypto.getRandomValues(b);d=[...b].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ try{localStorage.setItem('sh_did',d)}catch{}
+ try{document.cookie='sh_did='+d+';max-age=63072000;path=/;SameSite=Lax'}catch{}
+ return 'd'+d}
+async function getIP(){for(const u of ['https://api.ipify.org?format=json','https://api64.ipify.org?format=json']){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);const r=await fetch(u,{signal:c.signal});clearTimeout(t);const j=await r.json();if(j&&j.ip)return String(j.ip)}catch{}}return ''}
+async function deviceInfo(){const n=navigator,sc=screen,ua=n.userAgent||'';let model='',pf='',osv='';
+ try{if(n.userAgentData){const h=await n.userAgentData.getHighEntropyValues(['model','platform','platformVersion']);model=(h.model||'').trim();pf=h.platform||'';osv=h.platformVersion||''}}catch{}
+ if(model.length<2)model='';
+ if(!model){const m=ua.match(/Android [\d.]+; ([^;)]+)/);if(m){const x=m[1].replace(/ Build.*$/,'').trim();if(x.length>1)model=x}if(/iPhone/.test(ua))model='iPhone';else if(/iPad/.test(ua))model='iPad'}
+ if(!pf)pf=(ua.match(/Android|iPhone|iPad|Windows|Mac OS X|Linux/)||[''])[0];
+ if(!osv){const m=ua.match(/(?:Android |OS |Windows NT |Mac OS X )([\d._]+)/);if(m)osv=m[1].replace(/_/g,'.')}
+ let gpu='';try{const c=document.createElement('canvas'),g=c.getContext('webgl')||c.getContext('experimental-webgl');if(g){const e=g.getExtension('WEBGL_debug_renderer_info');gpu=String(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)||'')}}catch{}
+ const w=Math.max(sc.width,sc.height),h2=Math.min(sc.width,sc.height),dpr=Math.round((devicePixelRatio||1)*100)/100,tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'';
+ const bm=ua.match(/(SamsungBrowser|Edg|OPR|Firefox|CriOS|FxiOS|Chrome|Safari)\/(\d+)/),browser=(bm?bm[1].replace('Edg','Edge').replace('OPR','Opera').replace('CriOS','Chrome').replace('FxiOS','Firefox')+' '+bm[2]:'Browser')+(/; wv\)/.test(ua)?' (WebView)':'');
+ const fp='f'+h53([model,pf,w,h2,dpr,n.hardwareConcurrency||'',gpu,tz,n.maxTouchPoints||0].join('|'));
+ const ip=await getIP();
+ return{did:getDid(),fp,ip,model,platform:pf,osv,browser,screen:w+'×'+h2+' @'+dpr,gpu:gpu.slice(0,80),tz,lang:n.language||'',cores:n.hardwareConcurrency||0,ua:ua.slice(0,200)}}
+async function attempt(pw,d,reason){try{await db.ref('attempts').push().set({t:now(),reason,pw,uid:firebase.auth().currentUser.uid,did:d.did,fp:d.fp,ip:d.ip,model:d.model,platform:d.platform,browser:d.browser})}catch{}}
+async function doLogin(){const u=$('uName').value.trim().toLowerCase(),p=$('uPass').value.trim().toUpperCase();$('uErr').textContent='';
+ if(!u||!p){$('uErr').textContent='Username আর password দিন।';return}
+ if(u!=='shihab'){$('uErr').textContent='ভুল ইউজারনেম।';return}
+ if(/[.#$\[\]\/\s]/.test(p)){wrongPw('ভুল পাসওয়ার্ড।');return}
+ $('uGo').disabled=true;
+ try{
+  const a=firebase.auth();if(!a.currentUser)await a.signInAnonymously();const uid=a.currentUser.uid;
+  const d=await deviceInfo();
+  const bl=await Promise.all([db.ref('blocked/'+d.did).once('value'),db.ref('blocked/'+d.fp).once('value')]);
+  if(bl[0].exists()||bl[1].exists()){await attempt(p,d,'blocked');errTg('এই ডিভাইস ব্লক করা হয়েছে।','বিস্তারিত জানতে টেলিগ্রামে মেসেজ করুন:');return}
+  const rec={uid,did:d.did,fp:d.fp,ip:d.ip,model:d.model,platform:d.platform,osv:d.osv,browser:d.browser,screen:d.screen,gpu:d.gpu,tz:d.tz,lang:d.lang,cores:d.cores,ua:d.ua,last:now(),blocked:false};
+  try{await db.ref('dev/'+p).set(rec)}
+  catch(e){let ok=true;try{await db.ref('access/'+uid).set(p)}catch{ok=false}
+   if(!ok){wrongPw('ভুল পাসওয়ার্ড।');return}
+   try{await db.ref('access/'+uid).remove()}catch{}
+   await attempt(p,d,'denied');errTg('এই পাসওয়ার্ড অন্য একটা ডিভাইসে ব্যবহার হচ্ছে (বা ডিভাইস ব্লক করা)। এক পাসওয়ার্ডে একটাই ডিভাইস চলে।','ডিভাইস বদলাতে চাইলে টেলিগ্রামে মেসেজ করুন:');return}
+  await db.ref('access/'+uid).set(p);
+  try{localStorage.setItem('sh_pw',p)}catch{}
+  curPw=p;$('uPass').value='';showApp()
+ }catch(e){if(e&&e.code==='auth/operation-not-allowed')$('uErr').textContent='Firebase-এ Anonymous sign-in চালু করা হয়নি।';else $('uErr').textContent='লগইন হয়নি। ইন্টারনেট দেখুন।'}
+ finally{$('uGo').disabled=false}}
+$('uGo').onclick=doLogin;$('uPass').onkeydown=e=>{if(e.key==='Enter')doLogin()};
+$('logout').onclick=async()=>{stopHB();try{const a=firebase.auth(),u=a.currentUser;if(u&&u.isAnonymous){await db.ref('access/'+u.uid).remove();await a.signOut()}}catch{}try{localStorage.removeItem('sh_pw')}catch{}showLogin('')};
+if(!db){$('cfg').innerHTML=FB_MISSING}else{
+ firebase.auth().onAuthStateChanged(async u=>{if(!u){showLogin();return}
+  try{await db.ref('signals').orderByChild('ts').limitToLast(1).once('value');showApp()}catch(e){showLogin('')}})}
+
+/* ---------- signal time / request / message ---------- */
+let win={from:1080,to:1320},winOpenState=null,reqCool=0,reqOn=true,reqReady=false,chatOpen=false,aseen=0;
+try{aseen=+localStorage.getItem('sh_aseen')||0}catch{}
+const bdMin=()=>{const d=new Date(now()+6*3600000);return d.getUTCHours()*60+d.getUTCMinutes()};
+const inWin=()=>{const m=bdMin(),f=win.from,t=win.to;return f===t||(f<t?(m>=f&&m<t):(m>=f||m<t))};
+const fmtT=m=>{const h=Math.floor(m/60)%24,ap=h>=12?'PM':'AM';return(h%12||12)+':'+String(m%60).padStart(2,'0')+' '+ap};
+const winText=()=>win.from===win.to?'সারাদিন (২৪ ঘণ্টা)':fmtT(win.from)+' – '+fmtT(win.to);
+const reqNote=(t,bad,c)=>{const e=$('reqNote');e.textContent=t;e.style.color=bad?'#ff8b98':'#19f45a';e.dataset.c=c?'1':''};
+function updWin(open){$('winTxt').textContent=winText();const e=$('winSt');e.textContent=open?'● এখন সিগন্যাল চলছে':'● এখন বন্ধ';e.className='st '+(open?'on':'off');winOpenState=open;
+ if(!open)reqNote('এখন সিগন্যাল সময় নয়। '+winText()+'-এর মধ্যে চাইতে পারবেন।',1,1);else if($('reqNote').dataset.c)reqNote('');reqUi()}
+function reqUi(){const r=Math.ceil((reqCool-now())/1000),b=$('reqBtn');let t='🙋 সিগন্যাল চাই',d=false;
+ if(!reqOn){t='⛔ সিগন্যাল রিকোয়েস্ট বন্ধ আছে';d=true}else if(!inWin()||!reqReady)d=true;else if(r>0){t='⏳ '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0')+' পরে আবার চাইতে পারবেন';d=true}
+ b.disabled=d;if(b.textContent!==t)b.textContent=t}
+async function getPw(){if(curPw)return curPw;let p='';try{p=localStorage.getItem('sh_pw')||''}catch{}
+ if(!p){try{const u=firebase.auth().currentUser;if(u){const s=await db.ref('access/'+u.uid).once('value');p=s.val()||''}}catch{}}
+ return curPw=String(p||'')}
+$('reqBtn').onclick=async()=>{if(!reqOn||!reqReady||!inWin()||reqCool>now())return;$('reqBtn').disabled=true;
+ try{const pw=await getPw();if(!pw)throw 0;const T=firebase.database.ServerValue.TIMESTAMP,id=db.ref('requests').push().key;
+  await db.ref().update({['requests/'+id]:{pw,ts:T},['reqlast/'+pw]:T});reqCool=now()+300000;reqNote('✓ অ্যাডমিনকে জানানো হয়েছে। ৫ মিনিট পর আবার চাইতে পারবেন।')}
+ catch(x){reqNote(x&&x.code==='PERMISSION_DENIED'?'এখন চাওয়া যাচ্ছে না (৫ মিনিটের মধ্যে আবার চাওয়া যায় না, অথবা অ্যাডমিন রিকোয়েস্ট বন্ধ রেখেছে)।':'পাঠানো যায়নি। ['+((x&&x.code)||(x&&x.message)||'login?')+']',1)}
+ reqUi()};
+
+const tmin=t=>new Date(t).toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit'});
+function startChat(pw){if(chatRef)return;chatRef=db.ref('chat/'+pw);
+ chatFn=s=>{const v=s.val()||{},m=[];if(v.msgs)for(const k in v.msgs)m.push({id:k,...v.msgs[k]});m.sort((a,b)=>a.ts-b.ts);chat={name:v.name||'',msgs:m};renderChat()};
+ chatRef.on('value',chatFn,()=>{})}
+function renderChat(){const{name,msgs}=chat,la=msgs.filter(m=>m.f==='a').at(-1);
+ if(chatOpen&&la&&la.ts>aseen){aseen=la.ts;try{localStorage.setItem('sh_aseen',String(aseen))}catch{}}
+ const un=chatOpen?0:msgs.filter(m=>m.f==='a'&&m.ts>aseen).length,bg=$('msgBdg');bg.textContent=un;bg.classList.toggle('hidden',!un);
+ $('nameBox').classList.toggle('hidden',!!name);$('chatBox').classList.toggle('hidden',!name);$('myName').textContent=name;
+ if(chatOpen&&name){const box=$('msgs'),stick=box.scrollTop+box.clientHeight>=box.scrollHeight-40||!box.children.length;
+  box.innerHTML=msgs.map(m=>`<div class="m ${m.f==='a'?'a':'u'}">${m.f==='a'?'<b>Admin</b>':''}${esc(m.t)}<small>${tmin(m.ts)}</small></div>`).join('')||'<div class="muted" style="text-align:center;font-size:13px;margin:auto">এখনো কোনো মেসেজ নেই।</div>';
+  if(stick)box.scrollTop=box.scrollHeight}}
+$('msgBtn').onclick=async()=>{chatOpen=!chatOpen;$('chatCard').classList.toggle('hidden',!chatOpen);const pw=await getPw();if(pw)startChat(pw);renderChat();if(chatOpen)$('chatCard').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('nameGo').onclick=async()=>{const n=$('nameIn').value.trim().replace(/\s+/g,' '),e=$('nameErr');e.textContent='';
+ if(n.length<2){e.textContent='নাম কমপক্ষে ২ অক্ষরের দিন।';return}
+ if(!confirm('"'+n+'" নামটি একবার সেভ করলে আর বদলানো যাবে না। নিশ্চিত?'))return;
+ const pw=await getPw();if(!pw){e.textContent='আবার লগইন করুন।';return}startChat(pw);$('nameGo').disabled=true;
+ try{await db.ref('chat/'+pw+'/name').set(n)}catch(x){e.textContent='নাম সেভ হয়নি। (আগে থেকেই নাম দেওয়া থাকতে পারে, অথবা Firebase rules যোগ করা হয়নি) ['+((x&&x.code)||(x&&x.message)||'error')+']'}
+ $('nameGo').disabled=false};
+async function sendMsg(){const t=$('msgIn').value.trim();$('msgErr').textContent='';if(!t||!chat.name)return;const pw=await getPw();if(!pw)return;$('msgIn').value='';
+ try{await db.ref('chat/'+pw+'/msgs').push().set({f:'u',t:t.slice(0,500),ts:now()})}catch(x){$('msgErr').textContent='মেসেজ যায়নি। ['+((x&&x.code)||(x&&x.message)||'error')+']';$('msgIn').value=t}}
+$('msgGo').onclick=sendMsg;$('msgIn').onkeydown=e=>{if(e.key==='Enter')sendMsg()};$('nameIn').onkeydown=e=>{if(e.key==='Enter')$('nameGo').click()};
+
+/* ---------- render ---------- */
+const stText=s=>s.res==='WIN'?'<span class="tag">WIN ✓</span>':s.res==='LOSS'?'<span class="tag loss">LOSS ✕</span>':s.res==='DRAW'?'<span class="tag pend">DRAW =</span>':s.res==='WAIT'?'—':'<span class="tag pend">PENDING</span>';
+function render(){const s=sigs[0],real=sigs.filter(x=>x.dir);
+ const open=inWin();updWin(open);const sh=open?s:null,d=$('userDirection');
+ $('userPair').textContent=!open?'সিগন্যাল বন্ধ':s?s.pair:'WAITING FOR SIGNAL';$('userTime').textContent=sh?bd(sh.ts):'--:--:--';$('userExpiry').textContent=sh?'M'+sh.tf:'M1';
+ d.textContent=!open?'⏸ CLOSED':s?(s.dir>0?'▲ CALL / UP':s.dir<0?'▼ PUT / DOWN':'WAIT'):'WAIT';d.style.color=!open?'#b77aff':s&&s.dir>0?'#18f34a':s&&s.dir<0?'#ff4054':'#b77aff';
+ const w=real.filter(x=>x.res==='WIN').length,l=real.filter(x=>x.res==='LOSS').length;
+ $('total').textContent=real.length;$('wins').textContent=w;$('losses').textContent=l;
+ $('userHistory').innerHTML=sigs.slice(0,10).map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.pair)}</td><td>${bd(x.ts)}</td><td class="${x.dir>0?'uptext':x.dir<0?'downtext':''}">${x.dir>0?'UP':x.dir<0?'DOWN':'WAIT'}</td><td>${stText(x)}</td></tr>`).join('')||'<tr><td colspan="5">No signals yet</td></tr>';
+ status()}
+function status(){const s=sigs[0],e=$('userStatus');if(!inWin()){e.textContent='পরের সিগন্যাল '+fmtT(win.from)+' থেকে';return}if(!s){e.textContent='WAITING FOR SIGNAL';return}
+ if(s.res==='WAIT'){e.textContent='NO ENTRY • WAIT';return}
+ if(s.res){e.textContent='ENDED • '+s.res;return}
+ const r=Math.ceil((s.exp-now())/1000);e.textContent=r>0?'ACTIVE • '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0'):'ENDED • RESULT PENDING'}
+setInterval(()=>{if(inWin()!==winOpenState)render();else status();reqUi()},1000);
+function listen(){sigRef=db.ref('signals').orderByChild('ts').limitToLast(100);
+ sigFn=s=>{const a=[];s.forEach(c=>{a.push({id:c.key,...c.val()})});sigs=a.sort((x,y)=>y.ts-x.ts);
+  let fresh=false;if(seen){for(const x of sigs){if(!seen.has(x.id)&&now()-x.ts<30000){fresh=true;break}}}
+  seen=new Set(sigs.map(x=>x.id));render();
+  if(fresh){const c=$('liveCard');c.classList.remove('hl');void c.offsetWidth;c.classList.add('hl');try{navigator.vibrate&&navigator.vibrate(200)}catch{}}};
+ sigRef.on('value',sigFn,()=>showLogin('আপনার অ্যাক্সেস বন্ধ হয়েছে (পাসওয়ার্ড বাতিল বা ডিভাইস ব্লক)। সমস্যা হলে Telegram: @bnlsh7'));
+ winRef=db.ref('config/sigWindow');winFn=s=>{const v=s.val();win=v&&Number.isInteger(v.from)&&Number.isInteger(v.to)&&v.from>=0&&v.from<1440&&v.to>=0&&v.to<1440?{from:v.from,to:v.to}:{from:1080,to:1320};render()};winRef.on('value',winFn,()=>{});
+ cfgRef=db.ref('config/reqOn');cfgFn=s=>{reqOn=s.val()!==false;reqUi()};cfgRef.on('value',cfgFn,()=>{});
+ getPw().then(p=>{if(p){startChat(p);reqLastRef=db.ref('reqlast/'+p);reqLastFn=s=>{const v=s.val();reqCool=typeof v==='number'?v+300000:0;reqReady=true;reqUi()};reqLastRef.on('value',reqLastFn,()=>{reqReady=true;reqUi()})}else{reqReady=true;reqNote('পাসওয়ার্ড পাওয়া যায়নি। Logout করে আবার লগইন করুন।',1);reqUi()}}).catch(()=>{reqReady=true;reqUi()});
+ setTimeout(()=>{if(live&&!reqReady){reqReady=true;reqUi()}},6000)}
+</script></body></html>

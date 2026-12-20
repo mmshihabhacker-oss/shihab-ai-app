@@ -1,0 +1,9 @@
+{
+  "appId": "com.shihab.ai",
+  "appName": "SHIHAB AI",
+  "webDir": "www",
+  "backgroundColor": "#030817",
+  "android": {
+    "allowMixedContent": false
+  }
+}
